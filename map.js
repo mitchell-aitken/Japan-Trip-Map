@@ -1,18 +1,14 @@
 // Initialize map
 const map = L.map('map').setView([36.2048, 138.2529], 6);
 
-// Add English map tiles from Esri (light gray canvas, no API key required).
-// CartoDB basemaps now require an API key and show an "API key required" watermark without one.
-const esriAttribution = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community';
+// Add English map tiles from CARTO (Positron / light_all).
+// CARTO basemaps require an API key; without one tiles show an "API key required" watermark.
+const CARTO_API_KEY = 'cb1_5nbj_1_4e628bbcec1342a70ca21bec';
 
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    attribution: esriAttribution,
-    maxZoom: 16
-}).addTo(map);
-
-// English place-name labels drawn on top of the base layer
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 16
+L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`, {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    maxNativeZoom: 18,
+    maxZoom: 20
 }).addTo(map);
 
 // Define reusable Leaflet icon
