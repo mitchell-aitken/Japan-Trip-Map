@@ -1,11 +1,18 @@
 // Initialize map
 const map = L.map('map').setView([36.2048, 138.2529], 6);
 
-// Add English map tiles from CartoDB
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors & CartoDB',
-    subdomains: 'abcd',
-    maxZoom: 19
+// Add English map tiles from Esri (light gray canvas, no API key required).
+// CartoDB basemaps now require an API key and show an "API key required" watermark without one.
+const esriAttribution = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community';
+
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: esriAttribution,
+    maxZoom: 16
+}).addTo(map);
+
+// English place-name labels drawn on top of the base layer
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16
 }).addTo(map);
 
 // Define reusable Leaflet icon
